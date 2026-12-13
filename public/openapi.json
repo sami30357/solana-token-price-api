@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Solana Token Price API",
+    "version": "1.0.0",
+    "description": "Live Solana token price, 24h change, liquidity and market cap for any mint address. Paid per call in USDC on Base via x402."
+  },
+  "paths": {
+    "/api/price": {
+      "get": {
+        "summary": "Token price by mint address",
+        "parameters": [
+          {
+            "name": "mint",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Solana token mint address"
+          }
+        ],
+        "x-payment-info": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4A248BB8F721F9987CdfD7D95B681CD3635E1693",
+          "maxTimeoutSeconds": 120,
+          "extra": { "name": "USD Coin", "version": "2" }
+        },
+        "responses": {
+          "200": { "description": "Price data" },
+          "402": { "description": "Payment required" }
+        }
+      }
+    }
+  }
+}
