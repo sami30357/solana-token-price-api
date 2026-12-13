@@ -1,0 +1,7 @@
+{
+  "name": "solana-token-price-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live Solana token price API, paid per call in USDC on Base via x402. Listed on vAPI Call."
+}
